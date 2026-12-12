@@ -1,6 +1,6 @@
 //! Validating a checkout before it can be published.
 //!
-//! Recipes go through tetra's own parser and policies (`tetra-recipe`), so a
+//! Recipes go through kermo's own parser and policies (`kermo-recipe`), so a
 //! recipe that passes here is one hosts accept:
 //!
 //! - `AppRecipe::load_str` (parse + `validate`), every parameter default
@@ -11,7 +11,7 @@
 //! On top of that, the repository's own rules:
 //!
 //! - `recipe.yaml` and `catalog.yaml` match `schema/*.json`, which catches
-//!   typos tetra would silently ignore (it skips unknown fields)
+//!   typos kermo would silently ignore (it skips unknown fields)
 //! - recipes live in `recipes/<tier>/<recipe_id>/`, ids are unique across
 //!   tiers, and categories are defined in `catalog.yaml`
 //! - parameter fields only appear on the types that use them
@@ -35,8 +35,7 @@ use std::{
 use anyhow::{Context, Result};
 use jsonschema::Validator;
 use serde_json::Value;
-use serde_norway::Value as YamlValue;
-use tetra_recipe::{
+use kermo_recipe::{
     AppRecipe, ParameterKind, RenderedResource, ResourceKind,
     verification::{bundle_sha256, verify_images},
 };
@@ -173,7 +172,7 @@ pub fn check(repo: &Repo, options: &CheckOptions) -> Result<Report> {
     Ok(report)
 }
 
-/// Check one recipe; returns `(version, digest)` if tetra accepts it.
+/// Check one recipe; returns `(version, digest)` if kermo accepts it.
 fn check_recipe(
     report: &mut Report,
     recipe: &Recipe,
@@ -219,7 +218,7 @@ fn check_recipe(
     let parsed = match AppRecipe::load_str(&recipe.yaml) {
         Ok(parsed) => parsed,
         Err(error) => {
-            report.error(format!("{at}/recipe.yaml: tetra rejects it: {error:#}"));
+            report.error(format!("{at}/recipe.yaml: kermo rejects it: {error:#}"));
             return None;
         }
     };
@@ -240,7 +239,7 @@ fn check_recipe(
     (report.errors.len() == before).then_some((parsed.version, digest))
 }
 
-/// Field combinations tetra accepts but ignores, and defaults it would only
+/// Field combinations kermo accepts but ignores, and defaults it would only
 /// reject at install time.
 fn check_parameters(report: &mut Report, at: &str, recipe: &AppRecipe) {
     for parameter in &recipe.parameters {
@@ -300,7 +299,7 @@ fn check_resources(report: &mut Report, at: &str, recipe: &AppRecipe) {
     }
 }
 
-/// Tetra's pinned image policy, on the template text: image lines are
+/// Kermo's pinned image policy, on the template text: image lines are
 /// literal in templates, so this covers every resource whatever the
 /// parameters. The unit type comes from the file name (`x.container.tera`).
 fn check_template_images(report: &mut Report, path: &str, body: &str) {
@@ -332,7 +331,7 @@ fn check_shared_has_no_image(report: &mut Report, path: &str, body: &str) {
     }
 }
 
-/// Render through tetra with sample values: once with every boolean false
+/// Render through kermo with sample values: once with every boolean false
 /// and once with every boolean true, so conditional resources render too.
 fn check_render(
     report: &mut Report,
@@ -352,18 +351,18 @@ fn check_render(
     }
 }
 
-fn sample_values(recipe: &AppRecipe, flag: bool) -> BTreeMap<String, YamlValue> {
+fn sample_values(recipe: &AppRecipe, flag: bool) -> BTreeMap<String, Value> {
     let mut values = BTreeMap::new();
     for parameter in &recipe.parameters {
         let value = match parameter.kind {
-            ParameterKind::Boolean => YamlValue::Bool(flag),
+            ParameterKind::Boolean => Value::Bool(flag),
             _ if parameter.default.is_some() || parameter.generate.is_some() => continue,
-            ParameterKind::String | ParameterKind::Secret => YamlValue::String("example".into()),
+            ParameterKind::String | ParameterKind::Secret => Value::String("example".into()),
             ParameterKind::Integer => {
-                YamlValue::Number(parameter.min.or(parameter.max).unwrap_or(1).into())
+                Value::Number(parameter.min.or(parameter.max).unwrap_or(1).into())
             }
             ParameterKind::Choice => match parameter.options.first() {
-                Some(option) => YamlValue::String(option.clone()),
+                Some(option) => Value::String(option.clone()),
                 None => continue,
             },
         };

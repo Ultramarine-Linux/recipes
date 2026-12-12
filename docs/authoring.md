@@ -3,7 +3,7 @@ title: Writing recipes
 description: "Lay out, check, and build Ultramarine Server app recipes."
 ---
 
-Recipes are YAML documents that [tetra](https://github.com/Ultramarine-Linux/tetra)
+Recipes are YAML documents that [kermo](https://github.com/Ultramarine-Linux/kermo)
 renders into Podman Quadlet units. This page covers the repository layout,
 the tooling, and the rules every recipe has to pass. For which tier a recipe
 belongs in, see [Official and community recipes](./tiers.md); for its
@@ -59,7 +59,7 @@ after what they run (`postgres.container.tera`, `index.html.tera`).
 
 ## Tooling
 
-You need a Rust toolchain. Cargo fetches tetra's `tetra-recipe` crate from
+You need a Rust toolchain. Cargo fetches kermo's `kermo-recipe` crate from
 git.
 
 ```sh
@@ -69,19 +69,19 @@ cargo run -p recipes -- build     # check, then write dist/v1/ (--out <dir> to c
 cargo run -p recipes -- render <id> [--values values.yaml] [--output-dir dir]
 ```
 
-`render` renders a recipe through tetra with exactly the templates its bundle
+`render` renders a recipe through kermo with exactly the templates its bundle
 carries, the way a host would, and prints the files (or writes them with
 `--output-dir`). Values default to the recipe's defaults and generators.
 
 ## What `check` enforces
 
-`check` runs every recipe through tetra's own code
-([`tetra-recipe`](https://github.com/Ultramarine-Linux/tetra/tree/main/crates/tetra-recipe)),
+`check` runs every recipe through kermo's own code
+([`kermo-recipe`](https://github.com/Ultramarine-Linux/kermo/tree/main/crates/kermo-recipe)),
 so what passes here is what hosts accept:
 
 - `AppRecipe::load_str` (parsing and `validate`): required fields, unique
   and unreserved parameter keys, choice parameters with options.
-- Every parameter `default` through tetra's value validation (type, range,
+- Every parameter `default` through kermo's value validation (type, range,
   choice, single line).
 - A render of every recipe through `render_with_templates` with sample
   values, once with all booleans off and once on, which catches Tera errors
@@ -89,13 +89,13 @@ so what passes here is what hosts accept:
 - The pinned image policy (`verify_images`) on every Quadlet template: each
   `Image=` must be `name@sha256:<64 hex>`, and raw `PodmanArgs=`, image
   mounts, `Exec*=` in `[Service]`, `.pod`, and `.build` units are refused.
-  Tetra enforces this for official and community recipes alike.
+  Kermo enforces this for official and community recipes alike.
 
 ## Repository rules
 
-On top of tetra's rules:
+On top of kermo's rules:
 
-- `recipe.yaml` and `catalog.yaml` match `schema/*.json`. Tetra ignores
+- `recipe.yaml` and `catalog.yaml` match `schema/*.json`. Kermo ignores
   unknown fields, so the schema is what catches typos.
 - A recipe lives in `recipes/{official,community}/<recipe_id>/`, its id is
   unique across both, and its `category` is defined in `catalog.yaml`.

@@ -1,7 +1,7 @@
 # Ultramarine Server recipes
 
 The app recipe catalog for Ultramarine Server. Recipes are YAML documents that
-[tetra](https://github.com/Ultramarine-Linux/tetra) renders into Podman
+[kermo](https://github.com/Ultramarine-Linux/kermo) renders into Podman
 Quadlet units. Dashboard fetches the published catalog at runtime and sends the
 chosen recipe to the host inline when an app is installed.
 
@@ -35,17 +35,17 @@ several recipes use (volumes, networks) are in `shared/`.
 These pages are meant to move to the Ultramarine wiki eventually; they use
 its frontmatter already.
 
-## tetra-recipe
+## kermo-recipe
 
-The checks and the bundle digest come from tetra's
-[`tetra-recipe`](https://github.com/Ultramarine-Linux/tetra/tree/main/crates/tetra-recipe)
+The checks and the bundle digest come from kermo's
+[`kermo-recipe`](https://github.com/Ultramarine-Linux/kermo/tree/main/crates/kermo-recipe)
 crate, a git dependency pinned by `Cargo.lock`. `cargo update -p
-tetra-recipe` moves it to tetra's latest `main`. To try changes against a
-local tetra checkout (this rewrites `Cargo.lock` to point at the path, so
+kermo-recipe` moves it to kermo's latest `main`. To try changes against a
+local kermo checkout (this rewrites `Cargo.lock` to point at the path, so
 don't commit that):
 
 ```sh
-cargo --config 'patch."https://github.com/Ultramarine-Linux/tetra".tetra-recipe.path="../tetra/crates/tetra-recipe"' run -p recipes -- check
+cargo --config 'patch."https://github.com/Ultramarine-Linux/kermo".kermo-recipe.path="../kermo/crates/kermo-recipe"' run -p recipes -- check
 ```
 
 ## License

@@ -10,7 +10,7 @@ use recipes_catalog::{CheckOptions, Repo, build, check, extract, json};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use tempfile::TempDir;
-use tetra_recipe::verification::bundle_sha256;
+use kermo_recipe::verification::bundle_sha256;
 
 const IMAGE: &str = "docker.io/library/nginx:alpine@sha256:a3554c0d0b48177b1413c26e01f695334428020d9df01243fbae3e11cfd17417";
 
@@ -111,10 +111,10 @@ fn assert_error(root: &Path, needle: &str) {
 }
 
 #[test]
-fn bundle_digest_is_tetras() {
+fn bundle_digest_is_kermos() {
     assert_eq!(
         bundle_sha256("", &BTreeMap::new()),
-        "daa263c4011e48aef28bad521f6a2cf5120dcd148fd57de9a5ebff1af83d4e50"
+        "292c3d83d55fefcaca43a25ef6894b0cf4ede23e84f1f23aeaf1cc34a31be627"
     );
 }
 
@@ -615,12 +615,12 @@ resources:",
 }
 
 #[test]
-fn tetra_validation_runs() {
+fn kermo_validation_runs() {
     let dir = fixture();
     let yaml = recipe_yaml("zeta").replace("key: proto", "key: app_id");
     write(dir.path(), "recipes/official/zeta/recipe.yaml", &yaml);
     extract(&load(dir.path())).unwrap();
-    assert_error(dir.path(), "tetra rejects it: duplicate parameter `app_id`");
+    assert_error(dir.path(), "kermo rejects it: duplicate parameter `app_id`");
 }
 
 #[test]
