@@ -5,7 +5,7 @@
 #   podman build --format docker -f origin/Containerfile -t recipes-builder .
 #
 # CI builds it with the shared FyraLabs/actions docker.yml workflow (buildx).
-# tetra-recipe comes from tetra's git repository, pinned by Cargo.lock.
+# kermo-recipe comes from kermo's git repository, pinned by Cargo.lock.
 # (`--format docker` keeps the HEALTHCHECK in local podman builds; buildx
 # keeps it anyway.)
 

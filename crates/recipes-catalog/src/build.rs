@@ -7,7 +7,7 @@
 //!
 //! Bundle filenames hash the bundle file itself (translations included), so
 //! they can be cached forever and only the index needs revalidating. `sha256`
-//! is tetra's bundle digest over the recipe and templates only, which is what
+//! is kermo's bundle digest over the recipe and templates only, which is what
 //! hosts verify on install. The output is deterministic: an unchanged tree
 //! produces the same bytes.
 
@@ -18,10 +18,10 @@ use std::{
 };
 
 use anyhow::{Context, Result};
+use kermo_recipe::{AppRecipe, verification::bundle_sha256};
 use serde::Serialize;
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
-use tetra_recipe::{AppRecipe, verification::bundle_sha256};
 
 use crate::{json, locales::prune_locales, repo::Repo};
 
@@ -70,7 +70,7 @@ pub struct Catalog {
 }
 
 /// Render the catalog. Run [`crate::check`] first: this only fails on
-/// recipes tetra can't parse.
+/// recipes kermo can't parse.
 pub fn build(repo: &Repo) -> Result<Catalog> {
     let mut files = BTreeMap::new();
     let mut entries = Vec::new();

@@ -5,7 +5,7 @@ description: "The published recipe catalog format, for dashboards and custom cat
 
 This is a public contract: dashboards depend on it, and anyone can publish a
 custom catalog in the same format. Dashboards install recipes from
-user-added catalogs as tetra's `custom` catalog, whatever their `catalog`
+user-added catalogs as kermo's `custom` catalog, whatever their `catalog`
 field says. Breaking changes go under a new `/v2/` path.
 
 A catalog is a base URL (ending in `/v1`) serving:
@@ -34,7 +34,7 @@ Serve both with `Access-Control-Allow-Origin: *` so dashboards can fetch them.
 			"icon": "nextcloud",
 			"version": "0.1.1",
 			"catalog": "official",
-			"sha256": "<tetra bundle digest>",
+			"sha256": "<kermo bundle digest>",
 			"bundle": "recipes/nextcloud/<hash>.json"
 		}
 	]
@@ -57,7 +57,7 @@ Serve both with `Access-Control-Allow-Origin: *` so dashboards can fetch them.
 	"format": 1,
 	"id": "nextcloud",
 	"version": "0.1.1",
-	"sha256": "<tetra bundle digest>",
+	"sha256": "<kermo bundle digest>",
 	"recipe": "<exact recipe.yaml text>",
 	"templates": { "mariadb.container.tera": "...", "shared/named.volume.tera": "..." },
 	"locales": { "de": { "name": "Nextcloud", "parameters": { "admin_user": { "label": "Admin-Benutzer" } } } }
@@ -66,12 +66,12 @@ Serve both with `Access-Control-Allow-Origin: *` so dashboards can fetch them.
 
 - `recipe` is the exact text of `recipe.yaml`. `templates` holds exactly the
   templates its `resources` reference, keyed by the `template` value.
-- `sha256` is tetra's `bundle_sha256` over `recipe` and `templates` only:
-  SHA-256 of `tetra-recipe-bundle-v1\0`, then the recipe's UTF-8 length as a
+- `sha256` is kermo's `bundle_sha256` over `recipe` and `templates` only:
+  SHA-256 of `kermo-recipe-bundle-v1\0`, then the recipe's UTF-8 length as a
   big-endian u64 followed by its bytes, then the template count as a u64,
   then each template's name and body (length-prefixed the same way) in byte
-  order of the names. Dashboards pass it to tetra as the install's
-  `source.sha256`, and tetra recomputes it.
+  order of the names. Dashboards pass it to kermo as the install's
+  `source.sha256`, and kermo recomputes it.
 - `locales` holds the translations of the recipe's strings (same keys as the
   example above), English excluded. Untranslated (empty) strings and the
   objects left empty by removing them are left out, so consumers fall back
@@ -92,7 +92,7 @@ mirrors and sync jobs only see changes when the catalog changed.
 ## Consumers
 
 - **Dashboards** fetch `index.json` at runtime, then the bundles of the
-  recipes they show, and send `recipe`, `templates`, and `sha256` to tetra on
+  recipes they show, and send `recipe`, `templates`, and `sha256` to kermo on
   install.
-- **Tetra** consumes the bundle inline (`recipes.render_inline`); its tests
+- **Kermo** consumes the bundle inline (`recipes.render_inline`); its tests
   keep their own fixture copies of some templates.

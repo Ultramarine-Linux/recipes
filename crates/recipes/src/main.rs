@@ -15,8 +15,8 @@ use std::{
 
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
+use kermo_recipe::{AppRecipe, load_values};
 use recipes_catalog::{CheckOptions, Repo, build, check, extract, repo::is_plain_relative_path};
-use tetra_recipe::{AppRecipe, load_values};
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -47,7 +47,7 @@ enum Command {
         #[arg(long, default_value = "dist")]
         out: PathBuf,
     },
-    /// Render a recipe through tetra with the templates its bundle would
+    /// Render a recipe through kermo with the templates its bundle would
     /// carry (its own and `shared/`), like a host would.
     Render {
         /// The recipe id (its directory name).

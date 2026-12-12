@@ -15,7 +15,7 @@ serde.workspace = true
 serde_json.workspace = true
 serde_norway.workspace = true
 sha2.workspace = true
-tetra-recipe.workspace = true
+kermo-recipe.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true
