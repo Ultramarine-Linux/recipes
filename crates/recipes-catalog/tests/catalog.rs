@@ -6,11 +6,11 @@ use std::{
     path::{Path, PathBuf},
 };
 
+use kermo_recipe::verification::bundle_sha256;
 use recipes_catalog::{CheckOptions, Repo, build, check, extract, json};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use tempfile::TempDir;
-use kermo_recipe::verification::bundle_sha256;
 
 const IMAGE: &str = "docker.io/library/nginx:alpine@sha256:a3554c0d0b48177b1413c26e01f695334428020d9df01243fbae3e11cfd17417";
 

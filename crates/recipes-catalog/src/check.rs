@@ -34,11 +34,11 @@ use std::{
 
 use anyhow::{Context, Result};
 use jsonschema::Validator;
-use serde_json::Value;
 use kermo_recipe::{
     AppRecipe, ParameterKind, RenderedResource, ResourceKind,
     verification::{bundle_sha256, verify_images},
 };
+use serde_json::Value;
 
 use crate::{
     json,

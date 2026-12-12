@@ -15,8 +15,8 @@ use std::{
 
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
-use recipes_catalog::{CheckOptions, Repo, build, check, extract, repo::is_plain_relative_path};
 use kermo_recipe::{AppRecipe, load_values};
+use recipes_catalog::{CheckOptions, Repo, build, check, extract, repo::is_plain_relative_path};
 
 #[derive(Parser)]
 #[command(version, about)]

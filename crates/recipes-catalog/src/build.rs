@@ -18,10 +18,10 @@ use std::{
 };
 
 use anyhow::{Context, Result};
+use kermo_recipe::{AppRecipe, verification::bundle_sha256};
 use serde::Serialize;
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
-use kermo_recipe::{AppRecipe, verification::bundle_sha256};
 
 use crate::{json, locales::prune_locales, repo::Repo};
 
